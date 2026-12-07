@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Smart Office",
+    "slug": "smart-office",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "vn.ltdd2.smartoffice",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.NFC"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-font",
+      "@react-native-community/datetimepicker",
+      [
+        "react-native-nfc-manager",
+        {
+          "nfcPermission": "Cho phép Smart Office đọc thẻ NFC để check-in tại phòng họp và khu vực làm việc."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "91eab0b7-db0e-432b-a5c3-c8c326514085"
+      }
+    },
+    "owner": "smart-office-ltdd2"
+  }
+}

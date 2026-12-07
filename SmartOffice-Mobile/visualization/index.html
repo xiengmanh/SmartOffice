@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Office · Mô hình văn phòng 3D</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark"></span><div><strong>Smart Office</strong><small>Mô hình văn phòng 3D · dữ liệu thật</small></div></div>
+    <div class="top-right">
+      <span id="conn" class="pill neutral">Chưa kết nối</span>
+      <label class="quality">Đồ họa
+        <select id="quality"><option value="high">Cao</option><option value="low">Thấp</option></select>
+      </label>
+      <span id="fps" class="muted small"></span>
+      <span id="who" class="muted small"></span>
+      <button id="logout" class="btn ghost" hidden>Đăng xuất</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="stage" aria-label="Mô hình 3D văn phòng"></div>
+    <aside id="panel" class="panel">
+      <p class="muted">Chọn một phòng trong mô hình để xem thiết bị, lịch đặt và môi trường.</p>
+    </aside>
+  </main>
+
+  <div id="login" class="overlay">
+    <form id="login-form" class="card">
+      <h1>Đăng nhập</h1>
+      <p class="muted small">Dùng tài khoản Smart Office (Backend thật). Quyền điều khiển theo vai trò và lịch đặt.</p>
+      <label>Email<input id="email" type="email" autocomplete="username" required /></label>
+      <label>Mật khẩu<input id="password" type="password" autocomplete="current-password" required /></label>
+      <p id="login-error" class="error" role="alert"></p>
+      <button class="btn primary" type="submit">Đăng nhập</button>
+    </form>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

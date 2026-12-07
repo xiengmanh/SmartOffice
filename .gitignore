@@ -1,0 +1,37 @@
+﻿# Dependencies and build outputs
+node_modules/
+dist/
+build/
+.pio/
+.expo/
+coverage/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+secrets.h
+*.local.*
+passwd
+*.pem
+*.key
+
+# Local data
+backups/
+logs/
+artifacts/
+handoff/
+*.log
+*.dump
+*.bak
+*.zip
+
+# Test outputs
+playwright-report/
+test-results/
+
+# Presentation files
+presentation/
+
+# Local AI tool configuration
+.claude/

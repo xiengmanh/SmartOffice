@@ -1,0 +1,43 @@
+# ACL Mosquitto (mỗi "user" một khối). Thiếu quyền → broker từ chối publish/không giao tin.
+# Sau khi sửa: docker kill -s HUP smart_office_mqtt  (nạp lại passwd + acl, không ngắt broker).
+
+# Backend NestJS: phát lệnh, nhận trạng thái/availability/telemetry/rfid.
+user backend
+topic readwrite office/#
+
+# ESP32 Wokwi (một bo mạch, bốn thiết bị trong Phòng Studio): chỉ nhận lệnh và chỉ báo trạng thái của ĐÚNG bốn thiết bị được gán.
+user esp32-wokwi-01
+topic read office/devices/LIGHT-WOKWI-01/control
+topic write office/devices/LIGHT-WOKWI-01/state
+topic write office/devices/LIGHT-WOKWI-01/availability
+topic read office/devices/AC-WOKWI-01/control
+topic write office/devices/AC-WOKWI-01/state
+topic write office/devices/AC-WOKWI-01/availability
+topic read office/devices/FAN-WOKWI-01/control
+topic write office/devices/FAN-WOKWI-01/state
+topic write office/devices/FAN-WOKWI-01/availability
+topic read office/devices/PROJECTOR-WOKWI-01/control
+topic write office/devices/PROJECTOR-WOKWI-01/state
+topic write office/devices/PROJECTOR-WOKWI-01/availability
+# Cảm biến DHT22 trên cùng bo mạch: chỉ gửi telemetry/availability (không nhận lệnh).
+topic write office/devices/SENSOR-WOKWI-01/telemetry
+topic write office/devices/SENSOR-WOKWI-01/availability
+
+# MÔ PHỎNG thiết bị (simulate-esp32.cjs, không phải ESP32): các thiết bị khác, TUYỆT ĐỐI không đụng tới thiết bị Wokwi.
+user simulator
+topic deny office/devices/LIGHT-WOKWI-01/#
+topic deny office/devices/AC-WOKWI-01/#
+topic deny office/devices/FAN-WOKWI-01/#
+topic deny office/devices/PROJECTOR-WOKWI-01/#
+topic deny office/devices/SENSOR-WOKWI-01/#
+topic read office/devices/+/control
+topic write office/devices/+/state
+topic write office/devices/+/availability
+
+# Test tự động của Backend (npm test): chỉ trong không gian test/# riêng, không chạm office/#.
+user tester
+topic readwrite test/#
+
+# Theo dõi/kiểm thử (chỉ đọc, dùng để quan sát lệnh và xác nhận).
+user monitor
+topic read office/#

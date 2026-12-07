@@ -1,0 +1,23 @@
+﻿{
+    "settings":  {
+                     "files.encoding":  "utf8"
+                 },
+    "folders":  [
+                    {
+                        "name":  "Mobile",
+                        "path":  "SmartOffice-Mobile"
+                    },
+                    {
+                        "name":  "Backend",
+                        "path":  "smart-office-backend"
+                    },
+                    {
+                        "name":  "Environment",
+                        "path":  "smart-office-env"
+                    },
+                    {
+                        "name":  "Wokwi - ESP32",
+                        "path":  "SmartOffice-Wokwi"
+                    }
+                ]
+}

@@ -1,0 +1,74 @@
+# .easignore: EAS dùng file này THAY CHO .gitignore khi build. Giữ đồng bộ với .gitignore.
+# Phần dưới 'Bổ sung cho EAS' là các file không cần thiết (và không nên) tải lên Cloud.
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+dist/
+dist-android/
+dist-real/
+artifacts/
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*service-account*.json
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+# generated native folders
+/ios
+/android
+
+# Bổ sung cho EAS
+.claude/
+*.zip
+android/
+ios/
+test-results/
+playwright-report/
+*.log
+*.tgz
+*.sqlite
+*.db
+.DS_Store
+Thumbs.db
+*.backup
+
+private-handoff/
+*.apk
+*.aab

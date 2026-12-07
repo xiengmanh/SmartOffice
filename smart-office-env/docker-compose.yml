@@ -1,0 +1,25 @@
+# Môi trường thử nghiệm cục bộ cho Smart Office (KHÔNG sửa source Backend của Kiệt).
+# Khác docker-compose.yml của Backend: cổng chỉ mở trên 127.0.0.1 (không lộ ra LAN/Internet).
+# Mật khẩu Postgres BẮT BUỘC là password123 vì Backend ghi cứng trong src/app.module.ts; vì vậy KHÔNG được mở cổng 5432 ra mạng.
+name: smart-office-env
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: smart_office_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: smart_office_db
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  mqtt:
+    image: eclipse-mosquitto:latest
+    container_name: smart_office_mqtt
+    restart: unless-stopped
+    ports: ["127.0.0.1:1883:1883"]
+    # Bắt buộc đăng nhập + ACL (mqtt/mosquitto.conf, mqtt/acl, mqtt/passwd). Rollback: bỏ dòng volumes dưới đây
+    # (hoặc khôi phục backups/docker-compose.yml.*.bak) rồi "docker compose up -d mqtt".
+    volumes: ["./mqtt:/mosquitto/config"]
+volumes:
+  pgdata:

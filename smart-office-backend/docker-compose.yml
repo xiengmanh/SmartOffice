@@ -1,0 +1,25 @@
+# Môi trường phát triển cục bộ. Không đặt mật khẩu trong file này: dùng biến môi trường DB_PASSWORD (cùng giá trị với .env của Backend).
+# Cổng chỉ mở trên 127.0.0.1, không lộ ra mạng LAN/Internet.
+#   DB_PASSWORD=<mat-khau> docker compose up -d
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: smart_office_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Hãy đặt DB_PASSWORD}
+      POSTGRES_DB: smart_office_db
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  mqtt:
+    image: eclipse-mosquitto:latest
+    container_name: smart_office_mqtt
+    ports:
+      - "127.0.0.1:1883:1883"
+      - "127.0.0.1:9001:9001"
+
+volumes:
+  pgdata:

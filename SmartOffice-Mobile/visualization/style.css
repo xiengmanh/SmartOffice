@@ -1,0 +1,38 @@
+/* Navy–Teal giống Design System của app Smart Office. */
+:root { --navy: #0B1F33; --navy2: #132C46; --teal: #0F766E; --teal-soft: #E3F3EF; --bg: #F4F6F8; --surface: #fff; --muted: #5A6A7E; --border: #E2E8F0;
+  --ok: #166534; --ok-bg: #E7F6EC; --warn: #92560A; --warn-bg: #FFF3DE; --err: #B42318; --err-bg: #FDEDEB; --info: #1D4ED8; --info-bg: #EAF1FF; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font-family: "Segoe UI", Roboto, system-ui, sans-serif; color: var(--navy); background: var(--bg); }
+.topbar { height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; background: var(--navy); color: #fff; }
+.brand { display: flex; gap: 10px; align-items: center; } .brand small { display: block; color: #A9B8CC; font-size: 12px; }
+.mark { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #7DD3C7 50%, #fff 50%); }
+.top-right { display: flex; gap: 12px; align-items: center; }
+.quality { font-size: 13px; color: #A9B8CC; display: flex; gap: 6px; align-items: center; }
+.quality select { border-radius: 8px; border: 0; padding: 4px 6px; }
+main { display: flex; height: calc(100% - 56px); }
+#stage { flex: 1; position: relative; min-width: 0; }
+.panel { width: 380px; max-width: 42vw; overflow: auto; background: var(--surface); border-left: 1px solid var(--border); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.muted { color: var(--muted); } .small { font-size: 12px; }
+.pill { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; }
+.pill.ok { color: var(--ok); background: var(--ok-bg); } .pill.warn { color: var(--warn); background: var(--warn-bg); } .pill.err { color: var(--err); background: var(--err-bg); }
+.pill.info { color: var(--info); background: var(--info-bg); } .pill.neutral { color: #475569; background: #EEF2F5; } .pill.brand { color: #0B5D56; background: var(--teal-soft); }
+.btn { border: 1px solid transparent; border-radius: 10px; padding: 8px 14px; font-weight: 600; cursor: pointer; font-size: 14px; }
+.btn.primary { background: var(--teal); color: #fff; } .btn.outline { background: #fff; border-color: #CBD5E1; color: var(--navy); }
+.btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); } .btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.small { padding: 5px 10px; font-size: 13px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .tile { background: #EEF2F5; border-radius: 10px; padding: 10px; } .tile b { font-size: 20px; display: block; }
+.alert { border-radius: 10px; padding: 8px 10px; font-size: 13px; } .alert.ok { background: var(--ok-bg); color: var(--ok); } .alert.warn { background: var(--warn-bg); color: var(--warn); }
+.alert.err { background: var(--err-bg); color: var(--err); } .alert.info { background: var(--info-bg); color: var(--info); }
+h2 { margin: 0; font-size: 20px; } h3 { margin: 0; font-size: 15px; }
+.overlay { position: fixed; inset: 0; background: rgba(11,31,51,.6); display: flex; align-items: center; justify-content: center; }
+.overlay[hidden] { display: none; }
+#login-form { width: 340px; } #login-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+#login-form input { border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 10px; font-size: 15px; }
+.error { color: var(--err); font-size: 13px; min-height: 16px; margin: 0; }
+/* Nhãn 3D (CSS2D) */
+.label3d { background: rgba(11,31,51,.86); color: #fff; padding: 4px 8px; border-radius: 8px; font-size: 12px; line-height: 1.35; text-align: center; pointer-events: none; white-space: nowrap; }
+.label3d .sub { color: #A9B8CC; font-size: 11px; } .label3d.selected { background: var(--teal); }
+.tag3d { background: rgba(29,78,216,.9); color: #fff; padding: 2px 6px; border-radius: 6px; font-size: 11px; font-weight: 700; pointer-events: none; }
+.tag3d.off { background: rgba(71,85,105,.8); }
